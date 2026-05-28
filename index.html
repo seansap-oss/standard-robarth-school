@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Standard Robarth Higher Secondary School</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#fdfdfb",
+                        "inverse-surface": "#2f312f",
+                        "primary": "#0b2b1d",
+                        "outline-variant": "#c1c8c2",
+                        "tertiary-container": "#5a302f",
+                        "on-secondary-fixed-variant": "#5b4300",
+                        "secondary-fixed": "#ffdf9c",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-container": "#fdcb52",
+                        "primary-container": "#1b4332",
+                        "surface-container-highest": "#e2e3e0",
+                        "on-error": "#ffffff",
+                        "primary-fixed": "#c1ecd4",
+                        "announcement-blue": "#0077B6",
+                        "secondary-fixed-dim": "#f1c048",
+                        "surface-tint": "#3f6653",
+                        "on-tertiary-fixed": "#331111",
+                        "on-tertiary-container": "#d29895",
+                        "surface-dim": "#f1f2f0",
+                        "on-surface": "#1a1c1a",
+                        "surface-muted": "#f4f5f2",
+                        "on-secondary-container": "#725500",
+                        "surface-container": "#eeeeeb",
+                        "on-secondary-fixed": "#251a00",
+                        "tertiary": "#401b1b",
+                        "surface-variant": "#e2e3e0",
+                        "outline": "#717973",
+                        "tertiary-fixed-dim": "#f5b7b4",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-high": "#e8e8e5",
+                        "on-primary-fixed": "#002114",
+                        "success-green": "#2D6A4F",
+                        "on-primary-fixed-variant": "#274e3d",
+                        "on-secondary": "#ffffff",
+                        "inverse-on-surface": "#f0f1ee",
+                        "on-surface-variant": "#414844",
+                        "error": "#ba1a1a",
+                        "forest-deep": "#0b2b1d",
+                        "primary-fixed-dim": "#a5d0b9",
+                        "tertiary-fixed": "#ffdad8",
+                        "on-background": "#1a1c1a",
+                        "gold-vibrant": "#FFB703",
+                        "secondary": "#785a00",
+                        "on-tertiary-fixed-variant": "#673a39",
+                        "surface": "#fdfdfb",
+                        "on-primary": "#ffffff",
+                        "surface-container-low": "#f8f9f6",
+                        "inverse-primary": "#a5d0b9",
+                        "on-error-container": "#93000a",
+                        "on-primary-container": "#86af99",
+                        "error-container": "#ffdad6",
+                        "background": "#fdfdfb"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "section-gap": "100px",
+                        "margin-mobile": "20px",
+                        "margin-desktop": "64px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Montserrat"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg-mobile": ["Montserrat"],
+                        "headline-lg": ["Montserrat"],
+                        "label-sm": ["Inter"],
+                        "headline-display": ["Montserrat"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600", "letterSpacing": "0.02em"}],
+                        "body-md": ["16px", {"lineHeight": "26px", "fontWeight": "300"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "300"}],
+                        "headline-lg-mobile": ["26px", {"lineHeight": "34px", "fontWeight": "700", "letterSpacing": "0.01em"}],
+                        "headline-lg": ["34px", {"lineHeight": "42px", "fontWeight": "700", "letterSpacing": "0.01em"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600", "letterSpacing": "0.08em"}],
+                        "headline-display": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+                    },
+                    "animation": {
+                        "spin-3d": "spin-3d 5s linear infinite",
+                    },
+                    "keyframes": {
+                        "spin-3d": {
+                            "0%": { transform: "perspective(400px) rotateY(0deg)" },
+                            "100%": { transform: "perspective(400px) rotateY(360deg)" },
+                        }
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scroll::-webkit-scrollbar { display: none; }
+        .hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .animate-3d-spin {
+            animation: spin-3d 5s linear infinite;
+            transform-style: preserve-3d;
+        }
+        @keyframes spin-3d {
+            from { transform: perspective(1000px) rotateY(0deg); }
+            to { transform: perspective(1000px) rotateY(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md selection:bg-gold-vibrant selection:text-forest-deep">
+<!-- Navigation Drawer (Hidden by default) -->
+<aside class="fixed inset-y-0 left-0 z-[60] flex flex-col bg-surface h-full w-80 rounded-r-xl shadow-xl -translate-x-full transition-transform duration-300 ease-in-out border-r border-surface-dim" id="nav-drawer">
+<div class="p-6 border-b border-surface-dim">
+<h2 class="font-headline-md text-headline-md font-bold text-primary tracking-tight">Standard Robarth HSS</h2>
+</div>
+<nav class="flex-1 py-4">
+<a class="bg-primary/5 text-primary rounded-full mx-3 flex items-center px-4 py-3 mb-2" href="#">
+<span class="material-symbols-outlined mr-4 text-gold-vibrant" data-icon="home" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-body-md text-body-md font-medium">Home</span>
+</a>
+<a class="text-on-surface-variant flex items-center px-4 py-3 mx-3 hover:bg-surface-dim rounded-full transition-colors" href="#">
+<span class="material-symbols-outlined mr-4 text-gold-vibrant" data-icon="info">info</span>
+<span class="font-body-md text-body-md">About Us</span>
+</a>
+<a class="text-on-surface-variant flex items-center px-4 py-3 mx-3 hover:bg-surface-dim rounded-full transition-colors" href="#">
+<span class="material-symbols-outlined mr-4 text-gold-vibrant" data-icon="grade">grade</span>
+<span class="font-body-md text-body-md">Academic Results</span>
+</a>
+<a class="text-on-surface-variant flex items-center px-4 py-3 mx-3 hover:bg-surface-dim rounded-full transition-colors" href="#">
+<span class="material-symbols-outlined mr-4 text-gold-vibrant" data-icon="photo_library">photo_library</span>
+<span class="font-body-md text-body-md">Gallery</span>
+</a>
+<a class="text-on-surface-variant flex items-center px-4 py-3 mx-3 hover:bg-surface-dim rounded-full transition-colors" href="#">
+<span class="material-symbols-outlined mr-4 text-gold-vibrant" data-icon="notifications">notifications</span>
+<span class="font-body-md text-body-md">Notifications</span>
+</a>
+<a class="text-on-surface-variant flex items-center px-4 py-3 mx-3 hover:bg-surface-dim rounded-full transition-colors" href="#">
+<span class="material-symbols-outlined mr-4 text-gold-vibrant" data-icon="contact_support">contact_support</span>
+<span class="font-body-md text-body-md">Contact</span>
+</a>
+</nav>
+</aside>
+<div class="fixed inset-0 bg-black/60 z-50 hidden backdrop-blur-sm transition-opacity" id="drawer-overlay"></div>
+<!-- Announcement Bar -->
+<div class="bg-[#05140e] py-2 px-margin-mobile flex justify-center items-center gap-2">
+<span class="material-symbols-outlined text-gold-vibrant text-sm" data-icon="campaign" style="font-variation-settings: 'FILL' 1;">campaign</span>
+<span class="font-label-sm text-label-sm text-gold-vibrant uppercase tracking-[0.15em]">Admissions Open 2024-25</span>
+</div>
+<!-- Top App Bar -->
+<header class="sticky top-0 z-50 bg-forest-deep shadow-lg flex items-center w-full px-margin-mobile py-3">
+<button aria-label="Open Menu" class="p-2 text-gold-vibrant active:scale-95 transition-transform" id="menu-btn" onclick="toggleNav()">
+<span class="material-symbols-outlined text-3xl" data-icon="menu">menu</span>
+</button>
+<div class="flex items-center gap-4 flex-1 justify-center">
+<div class="animate-3d-spin shrink-0">
+<img alt="Standard Robarth Logo" class="h-10 w-10 object-contain" src="https://lh3.googleusercontent.com/aida/ADBb0uiQCADQxOb9GewuzWFlUOxDJNflTUk3syyib96LMjJ72kej3nZDzrIz2GDaam9R0oR2NkcSECE2AliSYj7l7omz283yUK8IiGa-4kQ1f9nuekVKLWGHft3QVaddg99iCZkFYQwGYiY2l6XMYu5fyBRttPaMkmZmSVmtC5JAEYqkgYippqaxIkUHQJJ99-DvqTxKaUm2LNNW-pmwqvs9sqAfhBDcakSLD3CPyVBgSpXacJvcLrFr-wA8ULn1"/>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-md text-[14px] leading-tight font-bold text-gold-vibrant tracking-tight uppercase">Standard Robarth</span>
+<span class="font-label-sm text-[10px] leading-tight text-white/90 font-medium tracking-wider">Hr Sec School</span>
+</div>
+</div>
+<div class="w-10"></div> <!-- Spacer for symmetry -->
+</header>
+<nav class="sticky top-[72px] z-40 bg-forest-deep border-t border-white/5 overflow-x-auto hide-scroll">
+<div class="flex items-center px-margin-mobile whitespace-nowrap min-h-[52px] gap-8">
+<a class="font-label-sm text-label-sm text-gold-vibrant border-b-2 border-gold-vibrant py-4 px-1" href="#">HOME</a>
+<a class="font-label-sm text-label-sm text-white/60 hover:text-white py-4 px-1 transition-colors uppercase" href="#">ABOUT US</a>
+<a class="font-label-sm text-label-sm text-white/60 hover:text-white py-4 px-1 transition-colors uppercase" href="#">RESULTS</a>
+<a class="font-label-sm text-label-sm text-white/60 hover:text-white py-4 px-1 transition-colors uppercase" href="#">GALLERY</a>
+<a class="font-label-sm text-label-sm text-white/60 hover:text-white py-4 px-1 transition-colors uppercase" href="#">NOTIFICATIONS</a>
+<a class="font-label-sm text-label-sm text-white/60 hover:text-white py-4 px-1 transition-colors uppercase" href="#">CONTACT</a>
+</div>
+</nav>
+<main>
+<!-- Hero Section -->
+<section class="relative h-[85vh] flex items-end overflow-hidden">
+<img alt="Campus" class="absolute inset-0 w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ADBb0ugI2qQYyXmhKztuFsiEr7IP3cA5SL80tBXG5t3jQlRNyDxSaVgP6183GefNK0h8qkgHrU7NNWNUad5zWLzVhC6P6zy-AisC_3VHGbDOT4V1obbfF-mjErhqJvpNDRf8ep-MDAZJxTXcrZXdrn1v0DD4kA2VI5jwi9iZxydM9C4qfq-wqM7dn1Zdg9qwnK58aD0iYgJPprA9bRwvBfUXAZHho2Qo4CcrNqPauGSpWs6giOw6eFXpzjNk7aTY"/>
+<div class="absolute inset-0 bg-gradient-to-t from-forest-deep via-forest-deep/60 to-black/20"></div>
+<div class="relative w-full p-margin-mobile pb-16 space-y-5">
+<div class="inline-block px-4 py-1.5 bg-gold-vibrant text-forest-deep font-label-sm text-[10px] rounded-sm tracking-[0.2em] shadow-sm">SINCE 1994</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-white leading-[1.15]">Nurturing Architects of the Future</h1>
+<p class="text-white/85 font-body-md text-body-md max-w-sm">Excellence in education within a peaceful, pollution-free environment near Manipur University.</p>
+<button class="w-full bg-gold-vibrant text-forest-deep font-bold py-4 rounded-lg shadow-xl active:scale-[0.98] transition-all hover:brightness-105 tracking-wider">
+                ENROLL FOR 2024
+            </button>
+</div>
+</section>
+<!-- Excellence Bar -->
+<div class="bg-forest-deep py-6 border-y border-white/5">
+<div class="flex overflow-x-auto hide-scroll px-margin-mobile gap-10 items-center whitespace-nowrap">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-gold-vibrant text-xl" data-icon="stars" style="font-variation-settings: 'FILL' 1;">stars</span>
+<span class="text-white/90 font-label-sm text-label-sm uppercase tracking-[0.15em]">Outstanding Results Since 1999</span>
+</div>
+<div class="h-5 w-px bg-white/10"></div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-gold-vibrant text-xl" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="text-white/90 font-label-sm text-label-sm uppercase tracking-[0.15em]">Cent Percent Pass Rate</span>
+</div>
+</div>
+</div>
+<!-- Welcome Profile -->
+<section class="py-section-gap px-margin-mobile bg-surface-bright">
+<div class="max-w-2xl mx-auto space-y-10">
+<div class="space-y-4">
+<span class="text-gold-vibrant font-label-sm text-label-sm uppercase tracking-[0.25em] block text-center">Institutional Legacy</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary text-center">Our School Profile</h2>
+<div class="w-12 h-0.5 bg-gold-vibrant mx-auto rounded-full"></div>
+</div>
+<div class="bg-white p-8 rounded-xl border border-surface-dim shadow-sm space-y-8">
+<p class="font-body-md text-body-md text-on-surface-variant/90 leading-relaxed">
+                    The Standard Robarth Higher Secondary School, located 7 kms from the heart of the Imphal city in a peaceful and pollution-free environment near Manipur university campus, is a co-educational english medium school.
+                </p>
+<p class="font-body-md text-body-md text-on-surface-variant/90 leading-relaxed">
+                    Established in 1994, it has grown from a nascent primary school into what is now a vibrant full-fledged institution. Our priority is to produce students who not only excel in academics but also have the confidence to face challenges in an increasingly competitive world.
+                </p>
+<div class="flex items-center justify-between pt-8 border-t border-surface-dim">
+<div class="text-center">
+<div class="font-headline-md text-headline-md text-primary font-bold">30+</div>
+<div class="font-label-sm text-[10px] text-on-surface-variant uppercase tracking-wider mt-1">Years Growth</div>
+</div>
+<div class="text-center">
+<div class="font-headline-md text-headline-md text-primary font-bold">100%</div>
+<div class="font-label-sm text-[10px] text-on-surface-variant uppercase tracking-wider mt-1">Pass Result</div>
+</div>
+<div class="text-center">
+<div class="font-headline-md text-headline-md text-primary font-bold">TOP</div>
+<div class="font-label-sm text-[10px] text-on-surface-variant uppercase tracking-wider mt-1">Rank Holders</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Leadership Messages -->
+<section class="py-section-gap bg-surface-muted overflow-hidden">
+<div class="px-margin-mobile mb-10">
+<span class="text-gold-vibrant font-label-sm text-label-sm uppercase tracking-[0.2em] mb-2 block">Leadership</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary">Messages of Inspiration</h2>
+<p class="text-on-surface-variant/80 mt-2 font-body-md">Visionary leadership guiding our future leaders.</p>
+</div>
+<div class="flex overflow-x-auto gap-gutter px-margin-mobile pb-8 hide-scroll snap-x snap-mandatory">
+<!-- Founder -->
+<div class="min-w-[320px] bg-white rounded-xl border border-surface-dim p-8 snap-center flex flex-col">
+<div class="relative w-24 h-24 mb-8 mx-auto">
+<img alt="Founder" class="w-full h-full object-cover rounded-full ring-4 ring-surface-muted" src="https://lh3.googleusercontent.com/aida/ADBb0ui-PtAhIK9AR86DOblQQXyr53bDsOM5i5ggclMpZKDIDoEeArpjdWRqVqsrvBrq7pkH3hnZnoH3HEht9LmJMtPO-mjw0NUVrqNY0Pk_Tr5cK0xD065n6g00WbOk3f78ErYkmUnktrV5fYejskCkKbP2w2_j8qjoRGVExGRqaUCvgCqaMqT-DdoJNYFkyJJllpH_KQFFWshWT__XkWwbtzxWOxpuCi-vgRvZZS84oee0iSRZDLKk4v_9XSM"/>
+<div class="absolute -bottom-2 -right-2 bg-gold-vibrant p-1.5 rounded-full border-2 border-white">
+<span class="material-symbols-outlined text-xs text-forest-deep" data-icon="format_quote" style="font-variation-settings: 'FILL' 1;">format_quote</span>
+</div>
+</div>
+<div class="text-center mb-6">
+<h3 class="font-headline-md text-headline-md text-primary tracking-tight">The Founder</h3>
+<p class="font-label-sm text-[10px] text-gold-vibrant uppercase tracking-[0.2em] mt-1">Legacy of Values</p>
+</div>
+<blockquote class="text-on-surface-variant/90 italic font-body-md text-body-md line-clamp-6 leading-relaxed mb-6">
+                    "Children are the architects of the future world, the builders of humanity. It is a difficult yet the most important task of teachers and parents to mould their lives."
+                </blockquote>
+<button class="mt-auto pt-6 text-primary font-label-sm text-label-sm flex items-center justify-center gap-2 group">
+                    READ FULL MESSAGE <span class="material-symbols-outlined text-sm transition-transform group-hover:translate-x-1" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<!-- Chairman -->
+<div class="min-w-[320px] bg-white rounded-xl border border-surface-dim p-8 snap-center flex flex-col">
+<div class="relative w-24 h-24 mb-8 mx-auto">
+<img alt="Chairman" class="w-full h-full object-cover rounded-full ring-4 ring-surface-muted" src="https://lh3.googleusercontent.com/aida/ADBb0ui6jzCMYxubqK2oyc0ey03ouzKchmORQIrALahyUp1cGNVxPKCUsAqOyoA_mBE072wjedCXfn_v-aQ6hzeUDc9jDGbfXIuMHHVIIGKDeR8gK0MZHDXk9qBkKILMTFLUnzAwzpYdQGCHGvrSAim1QhaUHTu9FZECY8kryfVY-Xztk26d_qRidbax3FxwmaVsJ1UdItxBt5HTNu_f4nPYWzV3WnGqu_aFkTQJNTSYXNimVj0SMWOEht5VDQvb"/>
+<div class="absolute -bottom-2 -right-2 bg-gold-vibrant p-1.5 rounded-full border-2 border-white">
+<span class="material-symbols-outlined text-xs text-forest-deep" data-icon="format_quote" style="font-variation-settings: 'FILL' 1;">format_quote</span>
+</div>
+</div>
+<div class="text-center mb-6">
+<h3 class="font-headline-md text-headline-md text-primary tracking-tight">The Chairman</h3>
+<p class="font-label-sm text-[10px] text-gold-vibrant uppercase tracking-[0.2em] mt-1">Strategic Direction</p>
+</div>
+<blockquote class="text-on-surface-variant/90 italic font-body-md text-body-md line-clamp-6 leading-relaxed mb-6">
+                    "I am privileged to be the chairman of S.R.H.S.S. which offers an environment that reflects our society and better prepares students for their future lives."
+                </blockquote>
+<button class="mt-auto pt-6 text-primary font-label-sm text-label-sm flex items-center justify-center gap-2 group">
+                    READ FULL MESSAGE <span class="material-symbols-outlined text-sm transition-transform group-hover:translate-x-1" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Core Values Bento -->
+<section class="py-section-gap px-margin-mobile bg-white">
+<div class="text-center space-y-4 mb-14">
+<span class="text-gold-vibrant font-label-sm text-label-sm uppercase tracking-[0.25em]">Our Values</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary">The Core Pillars</h2>
+<div class="w-12 h-0.5 bg-gold-vibrant mx-auto rounded-full"></div>
+</div>
+<div class="grid grid-cols-2 gap-5">
+<div class="bg-surface-container-low p-8 rounded-2xl flex flex-col gap-5 col-span-2 border border-surface-dim">
+<span class="material-symbols-outlined text-gold-vibrant text-4xl" data-icon="school" style="font-variation-settings: 'FILL' 1;">school</span>
+<div>
+<h4 class="font-headline-md text-headline-md text-primary mb-2 tracking-tight">Quality Education</h4>
+<p class="font-body-md text-body-md text-on-surface-variant/90 leading-relaxed">Matching the best in the teaching industry with expert faculty and scientific temper.</p>
+</div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-2xl flex flex-col items-center justify-center gap-4 border border-surface-dim text-center">
+<span class="material-symbols-outlined text-gold-vibrant text-3xl" data-icon="payments">payments</span>
+<h4 class="font-label-sm text-[10px] uppercase tracking-[0.15em] font-bold text-primary">Affordable</h4>
+</div>
+<div class="bg-surface-container-low p-6 rounded-2xl flex flex-col items-center justify-center gap-4 border border-surface-dim text-center">
+<span class="material-symbols-outlined text-gold-vibrant text-3xl" data-icon="apartment">apartment</span>
+<h4 class="font-label-sm text-[10px] uppercase tracking-[0.15em] font-bold text-primary">Modern Infra</h4>
+</div>
+<div class="bg-surface-container-low p-8 rounded-2xl flex flex-col gap-5 col-span-2 border border-surface-dim">
+<span class="material-symbols-outlined text-gold-vibrant text-4xl" data-icon="health_and_safety" style="font-variation-settings: 'FILL' 1;">health_and_safety</span>
+<div>
+<h4 class="font-headline-md text-headline-md text-primary mb-2 tracking-tight">Holistic Care</h4>
+<p class="font-body-md text-body-md text-on-surface-variant/90 leading-relaxed">Focusing on praise, encouragement, and the inherent joy of learning.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact CTA -->
+<section class="py-section-gap px-margin-mobile bg-forest-deep text-white relative overflow-hidden">
+<div class="absolute top-0 right-0 w-64 h-64 bg-gold-vibrant/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl"></div>
+<div class="relative space-y-10">
+<div class="space-y-4">
+<span class="text-gold-vibrant font-label-sm text-label-sm uppercase tracking-[0.2em]">Contact Us</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile tracking-tight">Get in Touch</h2>
+</div>
+<div class="space-y-4">
+<a class="flex items-center gap-5 bg-white/5 p-5 rounded-xl border border-white/5 hover:bg-white/10 transition-colors" href="tel:+919863447905">
+<div class="bg-gold-vibrant/10 p-3 rounded-full">
+<span class="material-symbols-outlined text-gold-vibrant" data-icon="phone">phone</span>
+</div>
+<div>
+<p class="text-white/50 font-label-sm text-[10px] uppercase tracking-widest">Phone</p>
+<p class="font-body-lg text-body-lg font-medium">+91 98634 47905</p>
+</div>
+</a>
+<a class="flex items-center gap-5 bg-white/5 p-5 rounded-xl border border-white/5 hover:bg-white/10 transition-colors" href="mailto:standardrobarthschool@gmail.com">
+<div class="bg-gold-vibrant/10 p-3 rounded-full">
+<span class="material-symbols-outlined text-gold-vibrant" data-icon="mail">mail</span>
+</div>
+<div>
+<p class="text-white/50 font-label-sm text-[10px] uppercase tracking-widest">Email</p>
+<p class="font-body-lg text-body-lg font-medium truncate max-w-[200px]">standardrobarthschool@gmail.com</p>
+</div>
+</a>
+<div class="flex items-start gap-5 bg-white/5 p-5 rounded-xl border border-white/5">
+<div class="bg-gold-vibrant/10 p-3 rounded-full">
+<span class="material-symbols-outlined text-gold-vibrant" data-icon="location_on">location_on</span>
+</div>
+<div>
+<p class="text-white/50 font-label-sm text-[10px] uppercase tracking-widest">Address</p>
+<p class="font-body-lg text-body-lg font-medium">Canchipur, Imphal, Manipur - 795003</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="w-full py-section-gap px-margin-mobile bg-forest-deep text-surface-bright grid grid-cols-1 gap-12 border-t border-white/5">
+<div class="space-y-6">
+<div class="flex items-center gap-4">
+<img alt="Logo" class="h-10 w-10 object-contain brightness-0 invert" src="https://lh3.googleusercontent.com/aida/ADBb0uiQCADQxOb9GewuzWFlUOxDJNflTUk3syyib96LMjJ72kej3nZDzrIz2GDaam9R0oR2NkcSECE2AliSYj7l7omz283yUK8IiGa-4kQ1f9nuekVKLWGHft3QVaddg99iCZkFYQwGYiY2l6XMYu5fyBRttPaMkmZmSVmtC5JAEYqkgYippqaxIkUHQJJ99-DvqTxKaUm2LNNW-pmwqvs9sqAfhBDcakSLD3CPyVBgSpXacJvcLrFr-wA8ULn1"/>
+<span class="font-headline-lg text-2xl text-gold-vibrant font-bold tracking-tight">Standard Robarth</span>
+</div>
+<p class="font-body-md text-body-md text-white/50 leading-relaxed max-w-sm">Producing students who excel in academics and face challenges with confidence and integrity.</p>
+</div>
+<div class="flex flex-wrap gap-8">
+<a class="text-white/70 hover:text-gold-vibrant font-label-sm text-[11px] uppercase tracking-widest transition-colors" href="#">PHONE</a>
+<a class="text-white/70 hover:text-gold-vibrant font-label-sm text-[11px] uppercase tracking-widest transition-colors" href="#">EMAIL</a>
+<a class="text-white/70 hover:text-gold-vibrant font-label-sm text-[11px] uppercase tracking-widest transition-colors" href="#">YOUTUBE</a>
+<a class="text-white/70 hover:text-gold-vibrant font-label-sm text-[11px] uppercase tracking-widest transition-colors" href="#">ADDRESS</a>
+</div>
+<div class="pt-8 text-white/30 font-label-sm text-[10px] border-t border-white/5 uppercase tracking-[0.15em]">
+        © 2024 Standard Robarth Higher Secondary School. All Rights Reserved.
+    </div>
+</footer>
+<script>
+    const drawer = document.getElementById('nav-drawer');
+    const overlay = document.getElementById('drawer-overlay');
+
+    function toggleNav() {
+        const isOpened = !drawer.classList.contains('-translate-x-full');
+        if (isOpened) {
+            drawer.classList.add('-translate-x-full');
+            overlay.classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        } else {
+            drawer.classList.remove('-translate-x-full');
+            overlay.classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        }
+    }
+
+    overlay.addEventListener('click', toggleNav);
+
+    // Simple scroll reveal for sections
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('opacity-100', 'translate-y-0');
+                entry.target.classList.remove('opacity-0', 'translate-y-6');
+            }
+        });
+    }, { threshold: 0.05 });
+
+    document.querySelectorAll('section').forEach(el => {
+        el.classList.add('transition-all', 'duration-1000', 'opacity-0', 'translate-y-6');
+        observer.observe(el);
+    });
+</script>
+</body></html>
